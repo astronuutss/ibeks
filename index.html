@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ================= SEO DASAR ================= -->
+  <title>Muhamad Ibnu Wijaya | Personal Portfolio</title>
+  <meta name="description" content="Portfolio pribadi Muhamad Ibnu Wijaya: profil, keahlian, project, riwayat pendidikan, dan kontak.">
+  <meta name="keywords" content="Muhamad Ibnu Wijaya, portfolio, web development, UI/UX design, HTML, CSS, JavaScript">
+  <meta name="author" content="Muhamad Ibnu Wijaya">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0f24">
+
+  <!-- Open Graph: tampilan saat link dibagikan di WhatsApp, LinkedIn, dll. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Muhamad Ibnu Wijaya">
+  <meta property="og:title" content="Muhamad Ibnu Wijaya | Personal Portfolio">
+  <meta property="og:description" content="Membangun ide, mengeksplorasi kreativitas, dan terus berkembang di dunia digital.">
+  <!-- Setelah website online, hapus tanda komentar di bawah ini dan ganti USERNAME dengan username GitHub Anda:
+  <meta property="og:url" content="https://USERNAME.github.io/portfolio-muhamad-ibnu/">
+  <meta property="og:image" content="https://USERNAME.github.io/portfolio-muhamad-ibnu/assets/profile.jpg">
+  <link rel="canonical" href="https://USERNAME.github.io/portfolio-muhamad-ibnu/">
+  -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (logo MIW) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='.5' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='40' font-family='Arial,Helvetica,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EMIW%3C/text%3E%3C/svg%3E">
+
+  <!-- Data terstruktur untuk mesin pencari -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Muhamad Ibnu Wijaya",
+      "description": "Personal portfolio Muhamad Ibnu Wijaya"
+    }
+  </script>
+
+  <!-- Terapkan tema tersimpan sebelum halaman tampil (mencegah kedipan warna) -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('miw-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) { /* localStorage tidak tersedia */ }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ikon: Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ================= LOADING ANIMATION ================= -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__logo">MIW</span>
+      <span class="preloader__bar"><span></span></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand" aria-label="Muhamad Ibnu Wijaya, kembali ke Home">
+        <span class="brand__logo" aria-hidden="true">MIW</span>
+        <span class="brand__name">Muhamad Ibnu Wijaya</span>
+      </a>
+
+      <nav class="nav" id="nav-menu" aria-label="Navigasi utama">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link active" aria-current="true">Home</a></li>
+          <li><a href="#tentang" class="nav__link">Tentang Saya</a></li>
+          <li><a href="#keahlian" class="nav__link">Keahlian</a></li>
+          <li><a href="#project" class="nav__link">Project</a></li>
+          <li><a href="#pendidikan" class="nav__link">Pendidikan</a></li>
+          <li><a href="#kontak" class="nav__link">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Aktifkan mode terang" title="Aktifkan mode terang">
+          <!-- Ikon matahari (tampil di mode gelap) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <!-- Ikon bulan (tampil di mode terang) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Buka menu">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home" aria-label="Perkenalan">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="orb orb--violet"></span>
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--pink"></span>
+        <span class="hero__grid"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__greeting hero-anim" style="--d: .05s">
+            <span class="wave" aria-hidden="true">👋</span> Halo, selamat datang!
+          </p>
+          <h1 class="hero__title hero-anim" style="--d: .15s">Muhamad Ibnu Wijaya</h1>
+          <p class="hero__desc hero-anim" style="--d: .28s">
+            Membangun ide, mengeksplorasi kreativitas, dan terus berkembang di dunia digital.
+          </p>
+          <div class="hero__actions hero-anim" style="--d: .4s">
+            <a href="#project" class="btn btn--primary">Jelajahi Portfolio</a>
+            <a href="#kontak" class="btn btn--ghost">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero__visual hero-anim" style="--d: .2s">
+          <div class="portrait">
+            <div class="portrait__ring">
+              <!-- FOTO PROFIL: ganti file assets/profile.jpg dengan foto Anda (rasio 4:5 disarankan) -->
+              <div class="portrait__inner media">
+                <img src="assets/profile.jpg" alt="Foto profil Muhamad Ibnu Wijaya" width="800" height="1000" data-fallback>
+                <div class="img-fallback" aria-hidden="true"><span>MIW</span></div>
+              </div>
+            </div>
+            <span class="float-chip float-chip--a" aria-hidden="true">
+              <span class="float-chip__icon"><i class="fa-solid fa-code"></i></span> Web Development
+            </span>
+            <span class="float-chip float-chip--b" aria-hidden="true">
+              <span class="float-chip__icon"><i class="fa-solid fa-pen-ruler"></i></span> UI/UX Design
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#tentang" class="scroll-cue" aria-label="Gulir ke bagian Tentang Saya">
+        <span class="scroll-cue__mouse"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ================= TENTANG SAYA ================= -->
+    <section class="section about" id="tentang">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Tentang Saya</h2>
+          <p class="section-lead">Sedikit cerita tentang siapa saya, apa yang saya minati, dan ke mana saya ingin bertumbuh.</p>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__media reveal">
+            <div class="about__photo media">
+              <img src="assets/profile.jpg" alt="Foto Muhamad Ibnu Wijaya" width="800" height="1000" loading="lazy" data-fallback>
+              <div class="img-fallback" aria-hidden="true"><span>MIW</span></div>
+            </div>
+
+            <!-- EDIT: data singkat -->
+            <dl class="about__facts glass">
+              <div class="fact">
+                <dt><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Status</dt>
+                <dd>Mahasiswa</dd>
+              </div>
+              <div class="fact">
+                <dt><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Kampus</dt>
+                <dd>Universitas Pamulang</dd>
+              </div>
+              <div class="fact">
+                <dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Domisili</dt>
+                <dd>Serang, Banten</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about__content reveal" style="--delay: .1s">
+            <h3 class="about__name text-gradient">Muhamad Ibnu Wijaya</h3>
+
+            <!-- EDIT: deskripsi perkenalan -->
+            <p class="about__intro">
+              Halo! Saya Muhamad Ibnu Wijaya, mahasiswa sistem informasi di Universitas pamulang.
+              Saya senang mempelajari bagaimana sebuah ide bisa diwujudkan menjadi karya digital
+              yang bermanfaat dan nyaman digunakan.
+            </p>
+            <p class="about__intro">
+             Saya memiliki ketertarikan pada bidang teknologi informasi, khususnya pengolahan data, analisis data, dan pengembangan solusi digital. Saat ini saya terus mengembangkan kemampuan dalam memahami teknologi, mengelola informasi, serta mempelajari berbagai keterampilan yang dapat diterapkan dalam dunia kerja.
+Saya adalah pribadi yang memiliki rasa ingin tahu tinggi, senang mempelajari hal baru, dan terbuka terhadap tantangan. Saya percaya bahwa proses belajar dan pengalaman merupakan bagian penting untuk mengembangkan potensi diri serta menciptakan sesuatu yang bermanfaat bagi orang lain.
+            </p>
+
+            <div class="about__block">
+              <h4 class="about__subtitle">Minat dan ketertarikan</h4>
+              <!-- EDIT: tambah atau hapus minat -->
+              <ul class="chips">
+                <li class="chip"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Pengembangan web</li>
+                <li class="chip"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Desain UI/UX</li>
+                <li class="chip"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Teknologi digital</li>
+                <li class="chip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Kreativitas visual</li>
+              </ul>
+            </div>
+
+            <div class="about__block">
+              <h4 class="about__subtitle">Tujuan pengembangan diri</h4>
+              <!-- EDIT: tujuan pengembangan diri -->
+              <ul class="goals">
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Menguasai dasar pengembangan web hingga mampu membangun website secara mandiri.</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Menyelesaikan lebih banyak project nyata dan menampilkannya di portfolio ini.</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Terbiasa berkolaborasi dan mengelola kode menggunakan Git dan GitHub.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEAHLIAN ================= -->
+    <section class="section section--alt skills" id="keahlian">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Keahlian</h2>
+          <p class="section-lead">Keterampilan dan teknologi yang saya pelajari dan gunakan untuk mewujudkan ide menjadi karya digital.</p>
+        </header>
+
+        <div class="skills__grid">
+          <!-- Kategori: Web Development -->
+          <article class="skill-card skill-card--wide reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+              <h3 class="skill-card__title">Web Development</h3>
+            </div>
+            <p class="skill-card__desc">Membangun halaman web yang terstruktur, responsif, dan mudah diakses di berbagai perangkat.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fa-brands fa-html5 skill-item__icon is-html" aria-hidden="true"></i>
+                <div>
+                  <h4 class="skill-item__name">HTML5</h4>
+                  <p class="skill-item__desc">Menyusun struktur halaman yang semantik dan rapi.</p>
+                </div>
+              </li>
+              <li class="skill-item">
+                <i class="fa-brands fa-css3-alt skill-item__icon is-css" aria-hidden="true"></i>
+                <div>
+                  <h4 class="skill-item__name">CSS3</h4>
+                  <p class="skill-item__desc">Mengatur tata letak responsif dengan Flexbox, Grid, dan animasi.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Kategori: Programming -->
+          <article class="skill-card reveal" style="--delay: .08s">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <h3 class="skill-card__title">Programming</h3>
+            </div>
+            <p class="skill-card__desc">Menulis logika agar halaman web menjadi interaktif.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fa-brands fa-js skill-item__icon is-js" aria-hidden="true"></i>
+                <div>
+                  <h4 class="skill-item__name">JavaScript</h4>
+                  <p class="skill-item__desc">Manipulasi DOM, event, dan validasi form.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Kategori: Design -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+              <h3 class="skill-card__title">Design</h3>
+            </div>
+            <p class="skill-card__desc">Merancang tampilan yang enak dilihat dan mudah digunakan.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fa-solid fa-pen-ruler skill-item__icon is-design" aria-hidden="true"></i>
+                <div>
+                  <h4 class="skill-item__name">UI/UX Design</h4>
+                  <p class="skill-item__desc">Wireframe, alur pengguna, dan konsistensi visual.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Kategori: Tools & Technologies -->
+          <article class="skill-card skill-card--wide reveal" style="--delay: .08s">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+              <h3 class="skill-card__title">Tools &amp; Technologies</h3>
+            </div>
+            <p class="skill-card__desc">Alat bantu untuk mencatat perubahan kode, berkolaborasi, dan mempublikasikan website.</p>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <i class="fa-brands fa-git-alt skill-item__icon is-git" aria-hidden="true"></i>
+                <div>
+                  <h4 class="skill-item__name">Git</h4>
+                  <p class="skill-item__desc">Mencatat riwayat perubahan kode dengan commit yang terstruktur.</p>
+                </div>
+              </li>
+              <li class="skill-item">
+                <i class="fa-brands fa-github skill-item__icon is-github" aria-hidden="true"></i>
+                <div>
+                  <h4 class="skill-item__name">GitHub</h4>
+                  <p class="skill-item__desc">Menyimpan repository dan mempublikasikan website lewat GitHub Pages.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECT ================= -->
+    <section class="section projects" id="project">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Project Saya</h2>
+          <p class="section-lead">Kumpulan karya yang pernah saya kerjakan, lengkap dengan demo dan source code-nya.</p>
+        </header>
+
+        <div class="projects__grid">
+          <!-- PROJECT 1 -->
+          <article class="project-card reveal">
+            <div class="project-card__thumb media">
+              <img src="assets/project-1.jpg" alt="Tampilan Website Portfolio Pribadi" width="1200" height="750" loading="lazy" data-fallback>
+              <div class="img-fallback img-fallback--project" aria-hidden="true"><i class="fa-regular fa-image"></i><span>Project 1</span></div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Website Portfolio Pribadi</h3>
+              <p class="project-card__desc">Website personal untuk memperkenalkan profil, keahlian, project, dan kontak. Dibuat sebagai Project UAS dan dipublikasikan dengan GitHub Pages.</p>
+              <ul class="tags" aria-label="Teknologi yang digunakan">
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://USERNAME.github.io/portfolio-muhamad-ibnu/" class="btn btn--sm btn--primary" target="_blank" rel="noopener noreferrer">
+                  Lihat Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/USERNAME/portfolio-muhamad-ibnu" class="btn btn--sm btn--ghost" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 (placeholder) -->
+          <article class="project-card reveal" style="--delay: .08s">
+            <div class="project-card__thumb media">
+              <span class="project-card__badge">Placeholder</span>
+              <img src="assets/project-2.jpg" alt="Thumbnail project kedua" width="1200" height="750" loading="lazy" data-fallback>
+              <div class="img-fallback img-fallback--project" aria-hidden="true"><i class="fa-regular fa-image"></i><span>Project 2</span></div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Nama Project Kedua</h3>
+              <p class="project-card__desc">Ganti dengan deskripsi singkat project Anda: tujuan, fitur utama, dan hal yang Anda pelajari dari proses pembuatannya.</p>
+              <ul class="tags" aria-label="Teknologi yang digunakan">
+                <li class="tag">Teknologi 1</li>
+                <li class="tag">Teknologi 2</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://USERNAME.github.io/nama-project-2/" class="btn btn--sm btn--primary" target="_blank" rel="noopener noreferrer">
+                  Lihat Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/USERNAME/nama-project-2" class="btn btn--sm btn--ghost" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 (placeholder) -->
+          <article class="project-card reveal" style="--delay: .16s">
+            <div class="project-card__thumb media">
+              <span class="project-card__badge">Placeholder</span>
+              <img src="assets/project-3.jpg" alt="Thumbnail project ketiga" width="1200" height="750" loading="lazy" data-fallback>
+              <div class="img-fallback img-fallback--project" aria-hidden="true"><i class="fa-regular fa-image"></i><span>Project 3</span></div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Nama Project Ketiga</h3>
+              <p class="project-card__desc">Ganti dengan deskripsi singkat project Anda: tujuan, fitur utama, dan hal yang Anda pelajari dari proses pembuatannya.</p>
+              <ul class="tags" aria-label="Teknologi yang digunakan">
+                <li class="tag">Teknologi 1</li>
+                <li class="tag">Teknologi 2</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://USERNAME.github.io/nama-project-3/" class="btn btn--sm btn--primary" target="_blank" rel="noopener noreferrer">
+                  Lihat Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/USERNAME/nama-project-3" class="btn btn--sm btn--ghost" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENDIDIKAN ================= -->
+    <section class="section section--alt education" id="pendidikan">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Pendidikan</h2>
+          <p class="section-lead">Perjalanan pendidikan formal yang membentuk cara saya belajar dan berpikir.</p>
+        </header>
+
+        <!-- EDIT: isi data pendidikan Anda. Urutkan dari yang terbaru. -->
+        <ol class="timeline">
+          <li class="timeline__item is-current reveal">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <p class="timeline__period">[2024] – Sekarang</p>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <span class="timeline__icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="timeline__title">[Universitas Pamulang]</h3>
+                  <span class="timeline__badge">Saat ini</span>
+                </div>
+              </div>
+              <dl class="timeline__meta">
+                <div><dt>Jenjang</dt><dd>[S1]</dd></div>
+                <div><dt>Jurusan</dt><dd>[Sistem informasi]</dd></div>
+              </dl>
+              <p class="timeline__desc">CUSTOMER RELATIONSHIP MANAGEMENT</p>
+            </div>
+          </li>
+
+          <li class="timeline__item reveal" style="--delay: .08s">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <p class="timeline__period">[2021] – [2024]</p>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <span class="timeline__icon"><i class="fa-solid fa-school" aria-hidden="true"></i></span>
+                <div>
+                  <h3 class="timeline__title">SMA NEGERI 6 KOTA SERANG</h3>
+                </div>
+              </div>
+              <dl class="timeline__meta">
+                <div><dt>Jenjang</dt><dd>SMA</dd></div>
+                <div><dt>Jurusan</dt><dd>IPS</dd></div>
+              </dl>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section class="section contact" id="kontak">
+      <span class="contact__glow" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Hubungi Saya</h2>
+          <p class="section-lead">Punya pertanyaan, ide kolaborasi, atau sekadar ingin menyapa? Kirim pesan lewat form, atau hubungi saya langsung melalui kanal berikut.</p>
+        </header>
+
+        <div class="contact__grid">
+          <!-- EDIT: ganti email & USERNAME dengan akun Anda -->
+          <ul class="contact-list reveal">
+            <li>
+              <a class="contact-item" href="mailto:mhmdibnu1@mail.com">
+                <span class="contact-item__icon is-email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                <span class="contact-item__text">
+                  <span class="contact-item__label">Email</span>
+                  <span class="contact-item__value">mhmdibnu1@gmail.com</span>
+                </span>
+                <i class="fa-solid fa-arrow-right contact-item__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="contact-item" href="https://www.instagram.com/_mibnwjya" target="_blank" rel="noopener noreferrer">
+                <span class="contact-item__icon is-instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <span class="contact-item__text">
+                  <span class="contact-item__label">Instagram</span>
+                  <span class="contact-item__value">@_mibnwjya</span>
+                </span>
+                <i class="fa-solid fa-arrow-right contact-item__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="contact-item" href="https://github.com/astronuutss" target="_blank" rel="noopener noreferrer">
+                <span class="contact-item__icon is-github"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                <span class="contact-item__text">
+                  <span class="contact-item__label">GitHub</span>
+                  <span class="contact-item__value">github.com/astronuutss</span>
+                </span>
+                <i class="fa-solid fa-arrow-right contact-item__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a class="contact-item" href="https://www.linkedin.com/in/USERNAME" target="_blank" rel="noopener noreferrer">
+                <span class="contact-item__icon is-linkedin"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+                <span class="contact-item__text">
+                  <span class="contact-item__label">LinkedIn</span>
+                  <span class="contact-item__value">linkedin.com/in/USERNAME</span>
+                </span>
+                <i class="fa-solid fa-arrow-right contact-item__arrow" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+
+          <!-- FORM KONTAK
+               Pesan dikirim lewat aplikasi email pengunjung (mailto), tanpa server.
+               EDIT: ganti nilai data-recipient dengan email Anda. -->
+          <form class="contact-form glass reveal" id="contact-form" data-recipient="mhmdibnu1@gmail.com" novalidate style="--delay: .1s">
+            <h3 class="contact-form__title">Kirim pesan</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Nama</label>
+                <input type="text" id="name" name="name" placeholder="Nama lengkap Anda" autocomplete="name" maxlength="60" required aria-describedby="name-error">
+                <p class="field__error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email" maxlength="100" required aria-describedby="email-error">
+                <p class="field__error" id="email-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label for="message">Pesan</label>
+                <span class="field__counter" id="message-count" aria-live="off">0/1000</span>
+              </div>
+              <textarea id="message" name="message" rows="5" placeholder="Tulis pesan Anda di sini..." maxlength="1000" required aria-describedby="message-error"></textarea>
+              <p class="field__error" id="message-error"></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Kirim Pesan
+            </button>
+            <p class="form-note">Tombol ini membuka aplikasi email di perangkat Anda dengan pesan yang sudah terisi.</p>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__logo" aria-hidden="true">MIW</span>
+        <div>
+          <p class="footer__name">Muhamad Ibnu Wijaya</p>
+          <p class="footer__tagline">Personal Portfolio</p>
+        </div>
+      </div>
+
+      <!-- EDIT: ganti USERNAME dan email -->
+      <ul class="footer__social" aria-label="Media sosial">
+        <li><a class="social-link" href="https://www.instagram.com/_mibnwjya" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a class="social-link" href="https://github.com/astronuutss" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+        <li><a class="social-link" href="https://www.linkedin.com/in/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a class="social-link" href="mailto:mhmdibnu1@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+
+      <a href="#home" class="footer__top">
+        Kembali ke atas <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> Muhamad Ibnu Wijaya. Seluruh hak cipta dilindungi.</p>
+      <p>Dibuat dengan HTML, CSS, dan JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol kembali ke atas (melayang) -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- Notifikasi kecil (toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
